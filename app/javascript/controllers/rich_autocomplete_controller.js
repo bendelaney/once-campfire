@@ -3,7 +3,7 @@ import MentionsAutocompleteHandler from "lib/autocomplete/mentions_autocomplete_
 import { debounce } from "helpers/timing_helpers"
 
 export default class extends Controller {
-  static values = { url: String }
+  static values = { url: String, groupMentionAvatar: String }
 
   initialize() {
     this.handlers = []
@@ -32,7 +32,7 @@ export default class extends Controller {
 
   #installHandlers() {
     this.#uninstallHandlers()
-    this.handlers = [ new MentionsAutocompleteHandler(this.element, this.urlValue) ]
+    this.handlers = [ new MentionsAutocompleteHandler(this.element, this.urlValue, { groupMentionAvatar: this.groupMentionAvatarValue }) ]
   }
 
   #uninstallHandlers() {

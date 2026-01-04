@@ -1,0 +1,6 @@
+<%# ActionText passes the object with a variable name based on the model's name %>
+<% mention_obj = defined?(group_mention) ? group_mention : mention %>
+<div class="mention" data-mention-type="<%= mention_obj.mention_type %>">
+  <%= image_tag "group-mention-avatar.svg", class: "avatar", size: 48, aria: { hidden: "true" } %>
+  <%= mention_obj.mention_type.capitalize %>
+</div>
